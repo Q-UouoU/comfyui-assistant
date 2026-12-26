@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 运行时生成
+gallery/cache/
+gallery/*.log
+gallery/writeback.log
+gallery/data/security_events.jsonl
+gallery/data/maint_state.json
+gallery/data/*.bak*
+gallery/data/*.tmp
+
+# 用户数据（不该进仓库）
+data/
+favorites/
+masks/
+compare/
+out/
+download_logs/
+_归档/
+
+# 模型与二进制
+models/*.onnx
+models/*.gguf
+models/*.safetensors
+models/*.pth
+
+# 本地配置与密钥
+config/paths.local.json
+.token
+.test_token
+*.token
+.env
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store

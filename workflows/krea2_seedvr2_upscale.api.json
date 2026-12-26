@@ -1,0 +1,140 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": ""
+  }
+ },
+ "2": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "resize_type": "scale by multiplier",
+   "resize_type.multiplier": 2,
+   "scale_method": "lanczos",
+   "input": [
+    "1",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "SeedVR2Preprocess",
+  "inputs": {
+   "resized_images": [
+    "2",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "seedvr2_7b_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "5": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+  }
+ },
+ "6": {
+  "class_type": "VAEEncodeTiled",
+  "inputs": {
+   "tile_size": 512,
+   "overlap": 128,
+   "temporal_size": 4096,
+   "temporal_overlap": 8,
+   "pixels": [
+    "3",
+    0
+   ],
+   "vae": [
+    "5",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "SeedVR2Conditioning",
+  "inputs": {
+   "model": [
+    "4",
+    0
+   ],
+   "vae_conditioning": [
+    "6",
+    0
+   ]
+  }
+ },
+ "8": {
+  "class_type": "KSampler",
+  "inputs": {
+   "seed": 666,
+   "steps": 1,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "4",
+    0
+   ],
+   "positive": [
+    "7",
+    0
+   ],
+   "negative": [
+    "7",
+    1
+   ],
+   "latent_image": [
+    "6",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "VAEDecodeTiled",
+  "inputs": {
+   "tile_size": 512,
+   "overlap": 128,
+   "temporal_size": 4096,
+   "temporal_overlap": 8,
+   "samples": [
+    "8",
+    0
+   ],
+   "vae": [
+    "5",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "SeedVR2PostProcessing",
+  "inputs": {
+   "color_correction_method": "adain",
+   "images": [
+    "9",
+    0
+   ],
+   "original_resized_images": [
+    "2",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "krea2_upscale",
+   "images": [
+    "10",
+    0
+   ]
+  }
+ }
+}

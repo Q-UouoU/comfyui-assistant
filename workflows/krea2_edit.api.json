@@ -1,0 +1,371 @@
+{
+ "2": {
+  "inputs": {
+   "filename_prefix": "krea2_edit",
+   "images": [
+    "10",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "保存图像",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "5": {
+  "inputs": {
+   "prompt": "",
+   "grounding_px": 768,
+   "system_prompt": "",
+   "clip": [
+    "14",
+    0
+   ],
+   "image": [
+    "22",
+    0
+   ]
+  },
+  "class_type": "Krea2EditGroundedEncode",
+  "_meta": {
+   "title": "negative",
+   "aux_id": "lbouaraba/comfyui-krea2edit",
+   "ver": "86f886dac23013d88996e3a2e99093ba44d322fb"
+  }
+ },
+ "6": {
+  "inputs": {
+   "width": [
+    "12",
+    0
+   ],
+   "height": [
+    "12",
+    1
+   ],
+   "batch_size": 1
+  },
+  "class_type": "EmptySD3LatentImage",
+  "_meta": {
+   "title": "空Latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "7": {
+  "inputs": {
+   "ref_boost": 2,
+   "ref_boost_a": 1,
+   "fit_mode": "fit",
+   "ref_position": "aligned (trained)",
+   "ref_position_a": "aligned (trained)",
+   "model": [
+    "16",
+    0
+   ],
+   "source_latent": [
+    "19",
+    0
+   ],
+   "vae": [
+    "15",
+    0
+   ],
+   "source_image": [
+    "22",
+    0
+   ],
+   "target_latent": [
+    "26",
+    0
+   ]
+  },
+  "class_type": "Krea2EditModelPatch",
+  "_meta": {
+   "title": "Krea2 Edit (编辑节点)",
+   "aux_id": "lbouaraba/comfyui-krea2edit",
+   "ver": "86f886dac23013d88996e3a2e99093ba44d322fb"
+  }
+ },
+ "8": {
+  "inputs": {
+   "prompt": [
+    "13",
+    0
+   ],
+   "grounding_px": 768,
+   "system_prompt": "",
+   "clip": [
+    "14",
+    0
+   ],
+   "image": [
+    "22",
+    0
+   ]
+  },
+  "class_type": "Krea2EditGroundedEncode",
+  "_meta": {
+   "title": "Krea2 Edit",
+   "aux_id": "lbouaraba/comfyui-krea2edit",
+   "ver": "86f886dac23013d88996e3a2e99093ba44d322fb"
+  }
+ },
+ "9": {
+  "inputs": {
+   "seed": [
+    "18",
+    0
+   ],
+   "steps": 8,
+   "cfg": 1,
+   "sampler_name": "er_sde",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "7",
+    0
+   ],
+   "positive": [
+    "8",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "26",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "K采样器",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "10": {
+  "inputs": {
+   "samples": [
+    "9",
+    0
+   ],
+   "vae": [
+    "15",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "VAE解码",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "12": {
+  "inputs": {
+   "aspect_ratio": "9:16 (Portrait Widescreen)",
+   "megapixels": 1.2,
+   "multiple": 16
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "自定义尺寸",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "13": {
+  "inputs": {
+   "value": "将衣服换成红色连体紧身皮裙"
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "提示词",
+   "cnr_id": "comfy-core",
+   "ver": "0.16.3"
+  }
+ },
+ "14": {
+  "inputs": {
+   "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+   "type": "krea2",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "加载CLIP",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "15": {
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "16": {
+  "inputs": {
+   "lora_name": "krea2_identity_edit_v2_r128.safetensors",
+   "strength_model": 0.6,
+   "model": [
+    "33",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "LoRA加载器（仅模型）",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "17": {
+  "inputs": {
+   "unet_name": "Krea2-Kroma-v0.3.1-turbo-opd-int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "UNet加载器",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "18": {
+  "inputs": {
+   "seed": -1
+  },
+  "class_type": "Seed (rgthree)",
+  "_meta": {
+   "title": "Seed (rgthree)",
+   "aux_id": "rgthree/rgthree-comfy",
+   "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871"
+  }
+ },
+ "19": {
+  "inputs": {
+   "pixels": [
+    "22",
+    0
+   ],
+   "vae": [
+    "15",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "VAE编码",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "20": {
+  "inputs": {
+   "image": "C8B0475B2CD9B67923982C2F8ED85F06.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "加载图像-1",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "22": {
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 1,
+   "resolution_steps": 16,
+   "image": [
+    "20",
+    0
+   ]
+  },
+  "class_type": "ImageScaleToTotalPixels",
+  "_meta": {
+   "title": "图像1-原比例",
+   "cnr_id": "comfy-core",
+   "ver": "0.33.0"
+  }
+ },
+ "24": {
+  "inputs": {
+   "image": [
+    "22",
+    0
+   ]
+  },
+  "class_type": "GetImageSize+",
+  "_meta": {
+   "title": "获取尺寸",
+   "cnr_id": "comfyui_essentials",
+   "aux_id": "cubiq/ComfyUI_essentials",
+   "ver": "9d9f4bedfc9f0321c19faf71855e228c93bd0dc9"
+  }
+ },
+ "25": {
+  "inputs": {
+   "width": [
+    "24",
+    0
+   ],
+   "height": [
+    "24",
+    1
+   ],
+   "batch_size": 1
+  },
+  "class_type": "EmptySD3LatentImage",
+  "_meta": {
+   "title": "空Latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ },
+ "26": {
+  "inputs": {
+   "switch": false,
+   "on_false": [
+    "25",
+    0
+   ],
+   "on_true": [
+    "6",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "false原比例 / true自定义",
+   "cnr_id": "comfy-core",
+   "ver": "0.36.0"
+  }
+ },
+ "33": {
+  "inputs": {
+   "lora_name": "krea2_general_edit_v2.safetensors",
+   "strength_model": 0.6,
+   "model": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "LoRA加载器（仅模型）",
+   "cnr_id": "comfy-core",
+   "ver": "0.26.0"
+  }
+ }
+}

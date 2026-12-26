@@ -1,0 +1,527 @@
+{
+  "1337": {
+    "inputs": {
+      "filename_prefix": "krea2_inpaint",
+      "images": [
+        "1387",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.26"
+    }
+  },
+  "1340": {
+    "inputs": {
+      "遮罩扩展百分比": 4,
+      "遮罩羽化百分比": 5,
+      "颜色还原强度": 1,
+      "接缝": [
+        "1347",
+        0
+      ],
+      "裁剪图像": [
+        "1346",
+        0
+      ]
+    },
+    "class_type": "GH_CropRestore",
+    "_meta": {
+      "title": "孤海-裁剪恢复",
+      "aux_id": "goohai/Goohaitools-comfyui",
+      "ver": "83abca47fa10d47a1ffd0c7cb62b7fa2a9dc0ddc"
+    }
+  },
+  "1342": {
+    "inputs": {
+      "seed": [
+        "1362",
+        0
+      ],
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "1364",
+        0
+      ],
+      "positive": [
+        "1352",
+        0
+      ],
+      "negative": [
+        "1366",
+        0
+      ],
+      "latent_image": [
+        "1352",
+        1
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "K采样器",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.75"
+    }
+  },
+  "1343": {
+    "inputs": {
+      "限制模式": "长边",
+      "最小尺寸": 768,
+      "最大尺寸": 2048,
+      "整除数": 32,
+      "图像": [
+        "1347",
+        1
+      ]
+    },
+    "class_type": "图像缩放范围孤海",
+    "_meta": {
+      "title": "图像缩放（范围）孤海",
+      "aux_id": "goohai/Goohaitools-comfyui",
+      "ver": "83abca47fa10d47a1ffd0c7cb62b7fa2a9dc0ddc"
+    }
+  },
+  "1344": {
+    "inputs": {
+      "prompt": ""
+    },
+    "class_type": "CR Prompt Text",
+    "_meta": {
+      "title": "补充提示词",
+      "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+      "aux_id": "Suzie1/ComfyUI_Comfyroll_CustomNodes",
+      "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca"
+    }
+  },
+  "1345": {
+    "inputs": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "reference_max_edge": 384,
+      "boundary_redraw_px": 32,
+      "source": [
+        "1349",
+        0
+      ],
+      "generated_mask": [
+        "1349",
+        3
+      ]
+    },
+    "class_type": "Krea2AnyPaintPrepare",
+    "_meta": {
+      "title": "Krea2 AnyPaint Prepare",
+      "aux_id": "alexw5702-afk/krea2-anypaint",
+      "ver": "4a86729a6127600800165f55399587744adab9e1"
+    }
+  },
+  "1346": {
+    "inputs": {
+      "samples": [
+        "1342",
+        0
+      ],
+      "vae": [
+        "1361",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.26"
+    }
+  },
+  "1347": {
+    "inputs": {
+      "遮罩填充": true,
+      "扩展系数上": 1.4,
+      "扩展系数下": 1.4,
+      "扩展系数左": 1.4,
+      "扩展系数右": 1.4,
+      "输出尺寸": "原像素",
+      "自定义宽": 1024,
+      "自定义高": 1024,
+      "倍数取整": 0,
+      "图像": [
+        "1351",
+        0
+      ],
+      "遮罩": [
+        "1358",
+        0
+      ]
+    },
+    "class_type": "GH_MaskCropV2",
+    "_meta": {
+      "title": "孤海-遮罩裁剪V2",
+      "aux_id": "goohai/Goohaitools-comfyui",
+      "ver": "83abca47fa10d47a1ffd0c7cb62b7fa2a9dc0ddc"
+    }
+  },
+  "1349": {
+    "inputs": {
+      "宽度": [
+        "1350",
+        0
+      ],
+      "高度": [
+        "1350",
+        1
+      ],
+      "缩放方法": "自定义宽高",
+      "将边缩放到": 1024,
+      "缩放插值": "Lanczos",
+      "缩放模式": "拉伸",
+      "固定方向": "居中",
+      "执行条件": "总是",
+      "填充颜色": "#364254",
+      "整除数": 0,
+      "图像": [
+        "1347",
+        1
+      ],
+      "遮罩": [
+        "1347",
+        2
+      ]
+    },
+    "class_type": "图像缩放V2_孤海",
+    "_meta": {
+      "title": "图像缩放V2 孤海",
+      "aux_id": "goohai/Goohaitools-comfyui",
+      "ver": "83abca47fa10d47a1ffd0c7cb62b7fa2a9dc0ddc"
+    }
+  },
+  "1350": {
+    "inputs": {
+      "image": [
+        "1343",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "获取图像尺寸",
+      "cnr_id": "comfy-core",
+      "ver": "0.43.0"
+    }
+  },
+  "1351": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": ""
+    }
+  },
+  "1352": {
+    "inputs": {
+      "prompt": [
+        "1360",
+        0
+      ],
+      "vlm_reference": true,
+      "clip": [
+        "1354",
+        0
+      ],
+      "vae": [
+        "1361",
+        0
+      ],
+      "semantic_reference": [
+        "1345",
+        0
+      ],
+      "known_image": [
+        "1345",
+        1
+      ],
+      "keep_mask": [
+        "1345",
+        3
+      ]
+    },
+    "class_type": "Krea2AnyPaintEncode",
+    "_meta": {
+      "title": "Krea2 AnyPaint Encode",
+      "aux_id": "alexw5702-afk/krea2-anypaint",
+      "ver": "4a86729a6127600800165f55399587744adab9e1"
+    }
+  },
+  "1353": {
+    "inputs": {
+      "separator": ". ",
+      "text1": [
+        "1357",
+        0
+      ],
+      "text2": [
+        "1379",
+        0
+      ]
+    },
+    "class_type": "CR Text Concatenate",
+    "_meta": {
+      "title": "🔤 CR Text Concatenate",
+      "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+      "aux_id": "Suzie1/ComfyUI_Comfyroll_CustomNodes",
+      "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca"
+    }
+  },
+  "1354": {
+    "inputs": {
+      "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "1356": {
+    "inputs": {
+      "生长百分比": 4,
+      "模糊百分比": 0,
+      "填充孔洞": false,
+      "圆角模式": true,
+      "遮罩": [
+        "1359:1333",
+        0
+      ]
+    },
+    "class_type": "GH_MaskGrowthBlur",
+    "_meta": {
+      "title": "遮罩扩展和模糊",
+      "aux_id": "goohai/Goohaitools-comfyui",
+      "ver": "728498e6a844ab5277981ba74dec8cb2063afd97"
+    }
+  },
+  "1357": {
+    "inputs": {
+      "prompt": "a complete coherent image, consistent lighting, perspective, and detail"
+    },
+    "class_type": "CR Prompt Text",
+    "_meta": {
+      "title": "固定提示词",
+      "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+      "aux_id": "Suzie1/ComfyUI_Comfyroll_CustomNodes",
+      "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca"
+    }
+  },
+  "1358": {
+    "inputs": {
+      "switch": true,
+      "on_false": [
+        "1351",
+        1
+      ],
+      "on_true": [
+        "1356",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "遮罩方式：false手动 / true自动",
+      "cnr_id": "comfy-core",
+      "ver": "0.36.0"
+    }
+  },
+  "1360": {
+    "inputs": {
+      "text": "a complete coherent image, consistent lighting, perspective, and detail. 一只金毛狗",
+      "anything": [
+        "1353",
+        0
+      ]
+    },
+    "class_type": "easy showAnything",
+    "_meta": {
+      "title": "最终提示词预览",
+      "aux_id": "yolain/ComfyUI-Easy-Use",
+      "ver": "b0b47ca1372117fce575d9e744655344ebff6bef"
+    }
+  },
+  "1361": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "1362": {
+    "inputs": {
+      "seed": -1
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed (rgthree)",
+      "aux_id": "rgthree/rgthree-comfy",
+      "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+    }
+  },
+  "1363": {
+    "inputs": {
+      "unet_name": "Krea2-Kroma-v0.3.1-turbo-opd-int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.9.2"
+    }
+  },
+  "1364": {
+    "inputs": {
+      "kv_cache": true,
+      "model": [
+        "1365",
+        0
+      ]
+    },
+    "class_type": "Krea2AnyPaintModelPatch",
+    "_meta": {
+      "title": "Krea2 AnyPaint Model Patch",
+      "aux_id": "alexw5702-afk/krea2-anypaint",
+      "ver": "4a86729a6127600800165f55399587744adab9e1"
+    }
+  },
+  "1365": {
+    "inputs": {
+      "lora_name": "krea2_anypaint_rank32.safetensors",
+      "strength_model": 1,
+      "model": [
+        "1363",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.28.0"
+    }
+  },
+  "1366": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "1354",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.28.0"
+    }
+  },
+  "1377": {
+    "inputs": {
+      "model": "wd-vit-tagger-v3",
+      "threshold": 0.35,
+      "character_threshold": 0.85,
+      "replace_underscore": false,
+      "trailing_comma": false,
+      "exclude_tags": "",
+      "image": [
+        "1349",
+        0
+      ]
+    },
+    "class_type": "WD14Tagger|pysssss",
+    "_meta": {
+      "title": "WD14 Tagger 🐍",
+      "cnr_id": "comfyui-wd14-tagger",
+      "ver": "9e0a6e700299182fc05c58b62e7ad9f72182a78b"
+    }
+  },
+  "1379": {
+    "inputs": {
+      "switch": false,
+      "on_false": [
+        "1344",
+        0
+      ],
+      "on_true": [
+        "1377",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "提示词方式：false手写 / true反推",
+      "cnr_id": "comfy-core",
+      "ver": "0.36.0"
+    }
+  },
+  "1387": {
+    "inputs": {
+      "清除缓存": false,
+      "清除模型": true,
+      "任意内容": [
+        "1340",
+        0
+      ]
+    },
+    "class_type": "清理缓存-Heihe",
+    "_meta": {
+      "title": "清理缓存",
+      "ver": "unknown"
+    }
+  },
+  "1359:1333": {
+    "inputs": {
+      "task": "segmentation",
+      "query": "衣服",
+      "individual_masks": false,
+      "max_length": 4096,
+      "clip": [
+        "1359:1318",
+        0
+      ],
+      "image": [
+        "1351",
+        0
+      ]
+    },
+    "class_type": "WeVisOneDetect",
+    "_meta": {
+      "title": "WeVisOne-VL 检测",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.0"
+    }
+  },
+  "1359:1318": {
+    "inputs": {
+      "clip_name": "wevisone_vl_2b_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.0"
+    }
+  }
+}

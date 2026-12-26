@@ -1,0 +1,19 @@
+{
+  "_说明": "ComfyUI 助手 · 路径总闸。换机器只改这一个文件。支持绝对路径，也支持相对本项目根的相对路径（例：..\\comfy\\ComfyUI）。派生路径（comfyui_output / webui_db / uploads_dir 等）不写会自动推导。环境变量 CMP_COMFYUI_ROOT / CMP_OWUI_ROOT / CMP_LLAMA_EXE / CMP_LLM_MODEL 可临时覆盖。",
+  "_布局约定": "默认按四目录同级：<父目录>/{ComfyUI助手, openwebui, comfy, llm}",
+  "comfyui_root": "..\\comfy\\ComfyUI",
+  "comfyui_python": "..\\comfy\\python\\python.exe",
+  "comfyui_log": "..\\comfy\\comfyui.log",
+  "comfyui_extra_models": "..\\comfy",
+  "lora_dirs": [
+    "..\\comfy\\Lora",
+    "..\\comfy\\ComfyUI\\models\\loras"
+  ],
+  "openwebui_root": "..\\openwebui",
+  "openwebui_python": "..\\openwebui\\venv\\Scripts\\python.exe",
+  "llama_exe": "..\\llm\\llama.cpp\\bin\\llama-server.exe",
+  "llm_model": "..\\llm\\models\\Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf",
+  "llm_mmproj": "..\\llm\\models\\mmproj-Qwen4-35B-A3B-F16.gguf",
+  "llama_log": "..\\llm\\llama-server.log",
+  "llama_gate_log": "..\\llm\\llama-gate-server.log"
+}
