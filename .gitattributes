@@ -1,8 +1,4 @@
-* text=auto
-*.ps1 text eol=crlf
-*.bat text eol=crlf
-*.py text eol=lf
-*.js text eol=lf
-*.css text eol=lf
-*.md text eol=lf
-*.json text eol=lf
+# 不做任何换行符转换：工作区是什么字节，仓库就存什么字节。
+# 原因：eol= 规则会让部分 git 版本在工作区与索引之间反复改写，
+# 造成永久性的「已修改」噪音，而内容其实一字未变。
+* -text
