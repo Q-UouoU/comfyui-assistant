@@ -16,7 +16,14 @@ gallery/data/*.bak*
 gallery/data/*.tmp
 
 # 用户数据（不该进仓库）
+# 根目录 data/ 与画廊 data/ 都要排除，且这里必须显式写出 gallery/data/，
+# 不能只靠上面那条 data/ —— 万一以后有人把它改成 /data/ 或加了例外规则，
+# 下面这些文件就会漏进公开仓库：
+#   gallery/data/import_config.json  含 Civitai 代理密钥，泄露即失效
+#   gallery/data/lora_cards.json     LoRA 展示元数据（含你用了哪些模型）
+#   gallery/data/preset_projects.json / resource_aliases.json
 data/
+gallery/data/
 favorites/
 masks/
 compare/
