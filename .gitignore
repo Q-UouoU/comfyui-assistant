@@ -31,6 +31,11 @@ out/
 download_logs/
 _归档/
 
+# LoRA 封面图
+# 封面是各 LoRA 作者在 Civitai 上发布的作品，版权不在本项目，
+# 因此不随仓库分发。首次使用时面板会显示「设置封面」按钮，由使用者自行上传。
+gallery/assets/lora_covers/
+
 # 模型与二进制
 models/*.onnx
 models/*.gguf

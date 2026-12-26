@@ -101,6 +101,24 @@ ComfyUI助手/
 这是整套东西能"听懂人话"的关键：没有它，工具只能手动调用；有了它，用户说什么，模型知道该调哪个工具、传什么参数、什么时候不该动手。
 
 详细说明见 [prompts/README.md](prompts/README.md)。
+## LoRA 封面
+
+**本仓库不含 LoRA 封面图**，这是有意的。
+
+面板上的 LoRA 卡片封面，用的是各 LoRA 作者在 Civitai 上发布的展示图。那些图的版权归作者本人，本仓库没有权利随代码一起分发。所以 `gallery/assets/lora_covers/` 被 `.gitignore` 排除，仓库里是空的。
+
+首次使用时，每个 LoRA 卡片会显示**「设置封面」**按钮：
+
+1. 点按钮，选一张本地图片
+2. 前端把图片读成 dataURL 传给 `/lora-cover` 接口
+3. 服务端压缩后存进 `gallery/assets/lora_covers/`
+
+之后这个封面就存在你自己的机器上，不会上传到任何地方。
+
+如果你从原项目迁移过来，想沿用原有封面，把图片放进 `gallery/assets/lora_covers/`，再在 `gallery/data/lora_cards.json` 里把每项的 `cover` 指到对应文件名即可。那个 JSON 也在 `.gitignore` 里，属于本地配置。
+
+不设封面也能正常使用，只是卡片显示「无封面」占位。
+
 ## 配置
 
 `config/paths.json` 是唯一的路径来源。原则：
