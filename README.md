@@ -107,7 +107,7 @@ ComfyUI助手/
 
 面板上的 LoRA 卡片封面，用的是各 LoRA 作者在 Civitai 上发布的展示图。那些图的版权归作者本人，本仓库没有权利随代码一起分发。所以 `gallery/assets/lora_covers/` 被 `.gitignore` 排除，仓库里是空的。
 
-首次使用时，每个 LoRA 卡片会显示**「设置封面」**按钮：
+首次使用时，每个 LoRA 卡片会显示「**设置封面**」按钮：
 
 1. 点按钮，选一张本地图片
 2. 前端把图片读成 dataURL 传给 `/lora-cover` 接口
